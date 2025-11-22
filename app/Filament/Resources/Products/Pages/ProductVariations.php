@@ -20,15 +20,17 @@ class ProductVariations extends EditRecord
     {
         $types = $this->record->variationTypes;
         $field = [];
-        foreach ($types as $i => $type) {
-            $field[] = TextInput::make('variation_type_' . ($i + 1).'.id')
+        foreach ($types as $type) {
+            $field[] = TextInput::make('variation_type_' . ($type->id).'.id')
                 ->hidden();
-            $field[] = TextInput::make('variation_type_' . ($i + 1).'.name')
+            $field[] = TextInput::make('variation_type_' . ($type->id).'.name')
                 ->label($type->name);
         }
         return $schema->schema([
             Repeater::make('variations')
+                ->label(false)
                 ->collapsible()
+                ->addable(false)
                 ->defaultItems(1)
                 ->schema(
                     // unpack $field dan tambahkan field quantity & price
